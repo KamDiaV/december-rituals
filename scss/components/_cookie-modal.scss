@@ -1,0 +1,107 @@
+@use "../abstracts/variables" as vars;
+
+.cookie-modal {
+  position: fixed;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 40px 32px 32px;
+  border: 1px solid vars.$color-gold;
+  border-radius: vars.$radius-lg;
+  background-color: vars.$color-surface;
+  color: vars.$color-text;
+  text-align: center;
+  overflow-y: auto;
+
+  &::backdrop {
+    background-color: rgba(35, 75, 57, 0.65);
+    backdrop-filter: blur(4px);
+  }
+
+  &__fortune {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    transform: translate(-50%, -50%);
+    color: vars.$color-text;
+    font-family: vars.$font-family-heading;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: vars.$font-weight-medium;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    font-size: 28px;
+    line-height: 1;
+    transition: color vars.$transition-duration;
+
+    &:hover {
+      color: vars.$color-accent;
+    }
+  }
+
+  &__date {
+    margin-bottom: 12px;
+    color: vars.$color-accent;
+    font-size: 12px;
+    font-weight: vars.$font-weight-medium;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+    font-size: clamp(28px, 5vw, 40px);
+  }
+
+  &__illustration {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    margin-bottom: 24px;
+    background-image: url("../../assets/images/illustrations/cookie.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    &--opened {
+      background-image: url("../../assets/images/illustrations/cookie-open.png");
+    }
+  }
+
+  &__task {
+    margin-bottom: 24px;
+  }
+
+  &__category {
+    margin-bottom: 12px;
+    color: vars.$color-accent;
+    font-size: 12px;
+    font-weight: vars.$font-weight-medium;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__description {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  &__open,
+  &__complete {
+    width: 100%;
+  }
+}

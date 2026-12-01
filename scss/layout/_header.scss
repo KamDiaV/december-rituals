@@ -1,0 +1,24 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.header {
+  @include mixins.container;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 24px;
+  border-bottom: 1px solid vars.$color-gold;
+
+  &__logo {
+    color: vars.$color-primary;
+    font-family: vars.$font-family-heading;
+    font-size: 28px;
+    font-weight: vars.$font-weight-semibold;
+  }
+
+  &__year {
+    font-size: 14px;
+    letter-spacing: 0.15em;
+  }
+}

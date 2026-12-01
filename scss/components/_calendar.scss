@@ -1,0 +1,33 @@
+@use "../abstracts/variables" as vars;
+
+.calendar {
+  padding-block: 20px 60px;
+  text-align: center;
+
+  &__title {
+    margin-bottom: 32px;
+    font-size: clamp(28px, 4vw, 42px);
+  }
+
+  &__tree {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    margin-bottom: 32px;
+  }
+
+  &__tree-image {
+    width: 100%;
+    height: auto;
+  }
+
+  &__cookies {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__button {
+    margin-inline: auto;
+  }
+}

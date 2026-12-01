@@ -1,0 +1,7 @@
+@use "../abstracts/mixins" as mixins;
+
+.main {
+  @include mixins.container;
+
+  flex: 1;
+}

@@ -1,0 +1,16 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.footer {
+  @include mixins.container;
+
+  padding-block: 24px;
+  border-top: 1px solid vars.$color-gold;
+  text-align: center;
+
+  &__copyright {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+  }
+}

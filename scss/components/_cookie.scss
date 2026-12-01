@@ -1,0 +1,64 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.cookie {
+  @include mixins.flex-center;
+
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 10%;
+  min-width: 32px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  background-image: url("../../assets/images/illustrations/cookie.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transform: translate(-50%, -50%)
+  rotate(var(--rotation, 0deg))
+  scale(var(--scale, 1));
+  transition:
+    transform vars.$transition-duration vars.$transition-timing,
+    filter vars.$transition-duration vars.$transition-timing,
+    opacity vars.$transition-duration vars.$transition-timing;
+
+  &__number {
+    color: vars.$color-text;
+    font-size: clamp(12px, 2.5vw, 18px);
+    font-weight: vars.$font-weight-semibold;
+    line-height: 1;
+  }
+
+  &--available {
+    filter: drop-shadow(0 0 6px vars.$color-gold);
+  }
+
+  &:not(:disabled):hover {
+    z-index: 1;
+    transform: translate(-50%, -50%)
+      rotate(var(--rotation, 0deg))
+      scale(calc(var(--scale, 1) * 1.12));
+  }
+
+  &--locked {
+    opacity: 0.45;
+  }
+
+  &--opened {
+    background-image: url("../../assets/images/illustrations/cookie-open.png");
+  }
+
+  &--completed {
+    background-image: var(--decoration-image);
+    transform: translate(-50%, -50%);
+    cursor: default;
+  
+    &:not(:disabled):hover {
+      transform: translate(-50%, -50%);
+    }
+  }
+}

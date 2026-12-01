@@ -31,17 +31,25 @@
     </section>
   
     <section class="calendar">
-      <h2 class="calendar__title">
+      <!-- <h2 class="calendar__title">
         Новогодний календарь
-      </h2>
-  
-      <div class="calendar__tree"></div>
-  
-      <button class="calendar__button" type="button">
-        Открыть печенье дня
+      </h2> -->
+    
+      <div class="calendar__tree">
+        <img
+          class="calendar__tree-image"
+          src="/assets/images/illustrations/christmas-tree.webp"
+          alt="Новогодняя ёлка с золотой звездой"
+        >
+    
+        <div class="calendar__cookies"></div>
+      </div>
+    
+      <button class="button calendar__button" type="button" hidden>
+        Украсить ёлку
       </button>
     </section>
-  
+
     <section class="progress">
       <h2 class="progress__title">
         Твой прогресс
@@ -66,7 +74,7 @@
     </p>
   </footer>
 
-  <dialog class="cookie-modal" aria-labelledby="cookie-modal-title" open>
+  <dialog class="cookie-modal" aria-labelledby="cookie-modal-title">
     <button
       class="cookie-modal__close"
       type="button"
@@ -83,7 +91,9 @@
       Твоё печенье дня
     </h2>
   
-    <div class="cookie-modal__illustration"></div>
+    <div class="cookie-modal__illustration">
+      <p class="cookie-modal__fortune" hidden></p>
+    </div>
   
     <div class="cookie-modal__task" hidden>
       <p class="cookie-modal__category"></p>
@@ -91,17 +101,15 @@
       <p class="cookie-modal__description"></p>
     </div>
   
-    <button class="cookie-modal__open" type="button">
+    <button class="button cookie-modal__open" type="button">
       Разломить печенье
     </button>
   
-    <button class="cookie-modal__complete" type="button" hidden>
+    <button class="button cookie-modal__complete" type="button" hidden>
       Отметить выполненным
     </button>
   </dialog>
   
-  <script type="module" src="/js/main.js"></script>
-
   <script type="module" src="/js/main.js"></script>
 </body>
 </html>
