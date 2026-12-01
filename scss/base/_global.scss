@@ -1,0 +1,31 @@
+@use "../abstracts/variables" as vars;
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  background-color: vars.$color-background;
+  color: vars.$color-text;
+  font-family: vars.$font-family-base;
+  font-size: 16px;
+  font-weight: vars.$font-weight-regular;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  color: vars.$color-primary;
+  font-family: vars.$font-family-heading;
+  font-weight: vars.$font-weight-semibold;
+  line-height: 1.1;
+}
+
+:focus-visible {
+  outline: 2px solid vars.$color-accent;
+  outline-offset: 4px;
+}
+
+::selection {
+  background-color: vars.$color-accent;
+  color: vars.$color-white;
+}

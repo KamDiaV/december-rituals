@@ -1,0 +1,23 @@
+@use "variables" as vars;
+
+// Container
+@mixin container {
+  width: 100%;
+  max-width: vars.$container-width;
+  margin-inline: auto;
+  padding-inline: vars.$container-padding;
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Responsive design
+@mixin respond-to($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}

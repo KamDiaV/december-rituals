@@ -1,3 +1,21 @@
-body {
-  background-color: #f5efe3;
-}
+// Abstracts
+@use "abstracts/variables";
+@use "abstracts/mixins";
+
+// Base
+@use "base/reset";
+@use "base/fonts";
+@use "base/global";
+
+// Layout
+@use "layout/header";
+@use "layout/main";
+@use "layout/footer";
+
+// Components
+@use "components/hero";
+@use "components/calendar";
+@use "components/cookie";
+@use "components/cookie-modal";
+@use "components/progress";
+@use "components/button";
