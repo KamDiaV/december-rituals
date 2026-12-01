@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Новогодний адвент-календарь с 25 печеньями и ежедневными заданиями.">
+
+  <title>December Rituals — Advent Calendar</title>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="/">
+      December Rituals
+    </a>
+  
+    <span class="header__year">2026</span>
+  </header>
+  
+  <main class="main">
+    <section class="hero">
+      <h1 class="hero__title">
+        25 маленьких шагов к Новому году
+      </h1>
+  
+      <p class="hero__description">
+        Открывай печенье каждый день,
+        выполняй задания и создавай
+        праздничное настроение.
+      </p>
+    </section>
+  
+    <section class="calendar">
+      <h2 class="calendar__title">
+        Новогодний календарь
+      </h2>
+  
+      <div class="calendar__tree"></div>
+  
+      <button class="calendar__button" type="button">
+        Открыть печенье дня
+      </button>
+    </section>
+  
+    <section class="progress">
+      <h2 class="progress__title">
+        Твой прогресс
+      </h2>
+  
+      <p class="progress__text">
+        Выполнено 0 из 25 заданий
+      </p>
+  
+      <progress
+        class="progress__bar"
+        value="0"
+        max="25"
+        aria-label="Количество выполненных заданий"
+      ></progress>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <p class="footer__copyright">
+      Made with love · December 2026
+    </p>
+  </footer>
+
+  <dialog class="cookie-modal" aria-labelledby="cookie-modal-title" open>
+    <button
+      class="cookie-modal__close"
+      type="button"
+      aria-label="Закрыть окно"
+    >
+      &times;
+    </button>
+  
+    <p class="cookie-modal__date">
+      1 декабря
+    </p>
+  
+    <h2 class="cookie-modal__title" id="cookie-modal-title">
+      Твоё печенье дня
+    </h2>
+  
+    <div class="cookie-modal__illustration"></div>
+  
+    <div class="cookie-modal__task" hidden>
+      <p class="cookie-modal__category"></p>
+  
+      <p class="cookie-modal__description"></p>
+    </div>
+  
+    <button class="cookie-modal__open" type="button">
+      Разломить печенье
+    </button>
+  
+    <button class="cookie-modal__complete" type="button" hidden>
+      Отметить выполненным
+    </button>
+  </dialog>
+  
+  <script type="module" src="/js/main.js"></script>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
