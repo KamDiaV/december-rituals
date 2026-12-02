@@ -1,0 +1,119 @@
+@use "../abstracts/variables" as vars;
+
+.celebration-modal {
+  position: fixed;
+  inset: 0;
+  width: min(500px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(32px, 5vw, 48px);
+  overflow-y: auto;
+  border: 1px solid #c7a05b;
+  border-radius: 16px;
+  background-color: #f5efe3;
+  color: #234b39;
+  text-align: center;
+
+  &[open] {
+    animation: celebration-modal-reveal 1.2s ease both;
+  }
+
+  &::backdrop {
+    background-color: rgba(15, 25, 20, 0.55);
+  }
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    padding: 4px 8px;
+    border: none;
+    background-color: transparent;
+    color: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    &::before,
+    &::after {
+      content: "";
+      width: 60px;
+      height: 1px;
+      background-color: #c7a05b;
+    }
+
+    span {
+      width: 28px;
+      aspect-ratio: 1;
+      background-color: #c7a05b;
+      clip-path: polygon(
+        50% 0%,
+        60% 40%,
+        100% 50%,
+        60% 60%,
+        50% 100%,
+        40% 60%,
+        0% 50%,
+        40% 40%
+      );
+    }
+  }
+
+  &__subtitle {
+    margin-bottom: 16px;
+    color: #987746;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-family: vars.$font-family-heading;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.2;
+  }
+
+  &__text {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  &__wish {
+    margin-bottom: 32px;
+    color: vars.$color-accent;
+    font-family: vars.$font-family-heading;
+    font-size: 28px;
+  }
+
+  &__button {
+    margin-inline: auto;
+  }
+}
+
+@keyframes celebration-modal-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-modal[open] {
+    animation: none;
+  }
+}

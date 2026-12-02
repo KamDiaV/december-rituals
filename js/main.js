@@ -4,6 +4,7 @@ import { decorations } from "./decorations.js";
 import { getNextDecoration } from "./decoration-utils.js";
 import { tasks } from "./tasks.js";
 import { saveProgress, loadProgress } from "./storage.js";
+import { startCelebration } from "./effects/celebration.js";
 
 // DOM elements
 const cookiesContainer = document.querySelector(".calendar__cookies");
@@ -25,10 +26,25 @@ const progressBar = document.querySelector(".progress__bar");
 const calendarButton = document.querySelector(".calendar__button");
 
 // State
-const { openedCookies, completedCookies } = loadProgress();
+const savedProgress = loadProgress();
+
+const { openedCookies, completedCookies } = savedProgress;
+
+let isCelebrated =
+  savedProgress.isCelebrated &&
+  completedCookies.length === tasks.length;
 
 let selectedCookie = null;
 let selectedTask = null;
+
+// Save state
+function saveState() {
+  saveProgress(
+    openedCookies,
+    completedCookies,
+    isCelebrated
+  );
+}
 
 // Open cookie modal
 function openCookieModal(cookie) {
@@ -97,7 +113,7 @@ function revealTask() {
   modalOpen.hidden = true;
   modalComplete.hidden = false;
 
-  saveProgress(openedCookies, completedCookies);
+  saveState();
 }
 
 // Apply decoration
@@ -146,7 +162,7 @@ function completeCookie(cookie) {
     decorationId: decoration.id,
   });
 
-  saveProgress(openedCookies, completedCookies);
+  saveState();
 
   return true;
 }
@@ -162,7 +178,8 @@ function updateProgress() {
   progressBar.max = totalTasks;
   progressBar.value = completedCount;
 
-  calendarButton.hidden = completedCount !== totalTasks;
+  calendarButton.hidden =
+    completedCount !== totalTasks || isCelebrated;
 }
 
 // Complete task
@@ -209,6 +226,27 @@ function restoreCookieState(cookie, cookieIndex) {
   }
 }
 
+// Celebrate
+function celebrate() {
+  if (
+    isCelebrated ||
+    completedCookies.length !== tasks.length
+  ) {
+    return;
+  }
+
+  const isStarted = startCelebration();
+
+  if (!isStarted) {
+    return;
+  }
+
+  isCelebrated = true;
+
+  saveState();
+  updateProgress();
+}
+
 // Render cookies
 cookiePositions.forEach((position, index) => {
   const cookie = document.createElement("button");
@@ -248,5 +286,12 @@ modal.addEventListener("close", () => {
   selectedTask = null;
 });
 
+calendarButton.addEventListener("click", celebrate);
+
 // Initialize progress
 updateProgress();
+
+// Restore celebration
+if (isCelebrated) {
+  startCelebration({ restore: true });
+}

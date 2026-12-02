@@ -9,6 +9,12 @@
   <title>December Rituals — Advent Calendar</title>
 </head>
 <body>
+
+  <div class="winter-effects" aria-hidden="true" hidden>
+    <div class="winter-effects__texture"></div>
+    <div class="winter-effects__snow" hidden></div>
+  </div>
+
   <header class="header">
     <a class="header__logo" href="/">
       December Rituals
@@ -43,11 +49,14 @@
         >
     
         <div class="calendar__cookies"></div>
+
+        <div class="calendar__lights" aria-hidden="true" hidden></div>
       </div>
     
       <button class="button calendar__button" type="button" hidden>
         Украсить ёлку
       </button>
+
     </section>
 
     <section class="progress">
@@ -109,7 +118,49 @@
       Отметить выполненным
     </button>
   </dialog>
-  
+
+  <dialog
+  class="celebration-modal"
+  aria-labelledby="celebration-modal-title"
+>
+  <button
+    class="celebration-modal__close"
+    type="button"
+    aria-label="Закрыть окно"
+  >
+    &times;
+  </button>
+
+  <div class="celebration-modal__divider" aria-hidden="true">
+    <span></span>
+  </div>
+
+  <p class="celebration-modal__subtitle">
+    25 из 25 ритуалов выполнено
+  </p>
+
+  <h2
+    class="celebration-modal__title"
+    id="celebration-modal-title"
+  >
+    Ты создала своё чудо!
+  </h2>
+
+  <p class="celebration-modal__text">
+    Из маленьких шагов складываются большие перемены.
+    Пусть новый год будет наполнен теплом,
+    вдохновением и счастливыми моментами.
+  </p>
+
+  <p class="celebration-modal__wish">
+    С Новым 2027 годом!
+  </p>
+
+  <button class="button celebration-modal__button" type="button">
+    Полюбоваться ёлочкой
+  </button>
+</dialog>
+
   <script type="module" src="/js/main.js"></script>
 </body>
 </html>

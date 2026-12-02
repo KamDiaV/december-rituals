@@ -1,9 +1,14 @@
 const STORAGE_KEY = "december-rituals-v1";
 
-export function saveProgress(openedCookies, completedCookies) {
+export function saveProgress(
+  openedCookies,
+  completedCookies,
+  isCelebrated = false
+) {
   const state = {
     openedCookies: [...openedCookies],
     completedCookies,
+    isCelebrated,
   };
 
   try {
@@ -27,6 +32,7 @@ export function loadProgress() {
         return {
           openedCookies: new Set(state.openedCookies),
           completedCookies: state.completedCookies,
+          isCelebrated: state.isCelebrated === true,
         };
       }
     }
@@ -37,5 +43,6 @@ export function loadProgress() {
   return {
     openedCookies: new Set(),
     completedCookies: [],
+    isCelebrated: false,
   };
 }

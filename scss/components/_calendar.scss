@@ -30,4 +30,85 @@
   &__button {
     margin-inline: auto;
   }
+
+  &__lights {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &__light {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: clamp(3px, 0.5vw, 6px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: vars.$color-light;
+    box-shadow:
+      0 0 4px vars.$color-glow,
+      0 0 10px vars.$color-glow;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: light-twinkle
+      var(--duration, 3s)
+      ease-in-out
+      var(--delay, 0s)
+      infinite;
+
+    &--star {
+      width: clamp(8px, 1.2vw, 14px);
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(vars.$color-glow, 0.65),
+          transparent 70%
+        );
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: vars.$color-light;
+        clip-path: polygon(
+          50% 0%,
+          60% 40%,
+          100% 50%,
+          60% 60%,
+          50% 100%,
+          40% 60%,
+          0% 50%,
+          40% 40%
+        );
+      }
+    }
+  }
+}
+
+@keyframes light-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar__light {
+    animation: none;
+    opacity: 0.85;
+  }
 }
