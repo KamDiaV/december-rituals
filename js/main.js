@@ -34,6 +34,10 @@ let isCelebrated =
   savedProgress.isCelebrated &&
   completedCookies.length === tasks.length;
 
+let hasSeenCongratulations =
+  isCelebrated &&
+  savedProgress.hasSeenCongratulations === true;
+
 let selectedCookie = null;
 let selectedTask = null;
 
@@ -42,8 +46,18 @@ function saveState() {
   saveProgress(
     openedCookies,
     completedCookies,
-    isCelebrated
+    isCelebrated,
+    hasSeenCongratulations
   );
+}
+
+function markCongratulationsSeen() {
+  if (hasSeenCongratulations) {
+    return;
+  }
+
+  hasSeenCongratulations = true;
+  saveState();
 }
 
 // Open cookie modal
@@ -79,6 +93,16 @@ function openCookieModal(cookie) {
   }
 
   modal.showModal();
+  modalTitle.focus();
+}
+
+function markCookieOpened(cookie, task) {
+  cookie.classList.add("cookie--opened");
+
+  cookie.setAttribute(
+    "aria-label",
+    `Открытое печенье: ${task.title}`
+  );
 }
 
 // Reveal task
@@ -91,12 +115,7 @@ function revealTask() {
 
   openedCookies.add(cookieIndex);
 
-  selectedCookie.classList.add("cookie--opened");
-
-  selectedCookie.setAttribute(
-    "aria-label",
-    `Открытое печенье: ${selectedTask.title}`
-  );
+  markCookieOpened(selectedCookie, selectedTask);
 
   modalTitle.textContent = selectedTask.title;
   modalFortune.textContent = selectedTask.fortune;
@@ -114,14 +133,15 @@ function revealTask() {
   modalComplete.hidden = false;
 
   saveState();
+
+  if (modal.open) {
+    modalTitle.focus();
+  }
 }
 
 // Apply decoration
 function applyDecoration(cookie, decoration) {
-  cookie.classList.remove(
-    "cookie--available",
-    "cookie--opened"
-  );
+  cookie.classList.remove("cookie--opened");
 
   cookie.classList.add("cookie--completed");
 
@@ -129,6 +149,9 @@ function applyDecoration(cookie, decoration) {
     "--decoration-image",
     `url("${decoration.image}")`
   );
+
+  cookie.tabIndex = -1;
+  cookie.setAttribute("aria-disabled", "true");
 
   cookie.setAttribute(
     "aria-label",
@@ -143,6 +166,10 @@ function completeCookie(cookie) {
   }
 
   const cookieIndex = Number(cookie.dataset.id) - 1;
+
+  if (completedCookies.some((item) => item.cookieIndex === cookieIndex)) {
+    return false;
+  }
 
   const decoration = getNextDecoration(
     cookieIndex,
@@ -196,7 +223,28 @@ function completeTask() {
 
   updateProgress();
 
+  const completedCookie = selectedCookie;
+
   modal.close();
+  focusAfterCompletion(completedCookie);
+}
+
+function focusAfterCompletion(cookie) {
+  const cookies = [...cookiesContainer.querySelectorAll(".cookie")];
+  const currentIndex = cookies.indexOf(cookie);
+
+  for (let offset = 1; offset < cookies.length; offset += 1) {
+    const nextCookie = cookies[(currentIndex + offset) % cookies.length];
+
+    if (!nextCookie.classList.contains("cookie--completed")) {
+      nextCookie.focus();
+      return;
+    }
+  }
+
+  if (!calendarButton.hidden) {
+    calendarButton.focus();
+  }
 }
 
 // Restore cookie state
@@ -217,12 +265,7 @@ function restoreCookieState(cookie, cookieIndex) {
   }
 
   if (openedCookies.has(cookieIndex)) {
-    cookie.classList.add("cookie--opened");
-
-    cookie.setAttribute(
-      "aria-label",
-      `Открытое печенье: ${tasks[cookieIndex].title}`
-    );
+    markCookieOpened(cookie, tasks[cookieIndex]);
   }
 }
 
@@ -235,7 +278,9 @@ function celebrate() {
     return;
   }
 
-  const isStarted = startCelebration();
+  const isStarted = startCelebration({
+    onCongratulationsClosed: markCongratulationsSeen,
+  });
 
   if (!isStarted) {
     return;
@@ -293,5 +338,9 @@ updateProgress();
 
 // Restore celebration
 if (isCelebrated) {
-  startCelebration({ restore: true });
+  startCelebration({
+    restore: true,
+    showCongratulations: !hasSeenCongratulations,
+    onCongratulationsClosed: markCongratulationsSeen,
+  });
 }

@@ -21,31 +21,13 @@
   transform: translate(-50%, -50%)
   rotate(var(--rotation, 0deg))
   scale(var(--scale, 1));
-  transition:
-    transform vars.$transition-duration vars.$transition-timing,
-    filter vars.$transition-duration vars.$transition-timing,
-    opacity vars.$transition-duration vars.$transition-timing;
-
-  &__number {
-    color: vars.$color-text;
-    font-size: clamp(12px, 2.5vw, 18px);
-    font-weight: vars.$font-weight-semibold;
-    line-height: 1;
-  }
-
-  &--available {
-    filter: drop-shadow(0 0 6px vars.$color-gold);
-  }
+  transition: transform vars.$transition-duration vars.$transition-timing;
 
   &:not(:disabled):hover {
     z-index: 1;
     transform: translate(-50%, -50%)
       rotate(var(--rotation, 0deg))
       scale(calc(var(--scale, 1) * 1.12));
-  }
-
-  &--locked {
-    opacity: 0.45;
   }
 
   &--opened {

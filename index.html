@@ -37,10 +37,6 @@
     </section>
   
     <section class="calendar">
-      <!-- <h2 class="calendar__title">
-        Новогодний календарь
-      </h2> -->
-    
       <div class="calendar__tree">
         <img
           class="calendar__tree-image"
@@ -60,11 +56,11 @@
     </section>
 
     <section class="progress">
-      <h2 class="progress__title">
+      <h2 class="progress__title" tabindex="-1">
         Твой прогресс
       </h2>
   
-      <p class="progress__text">
+      <p class="progress__text" aria-live="polite">
         Выполнено 0 из 25 заданий
       </p>
   
@@ -96,7 +92,7 @@
       Декабрьский ритуал
     </p>
   
-    <h2 class="cookie-modal__title" id="cookie-modal-title">
+    <h2 class="cookie-modal__title" id="cookie-modal-title" tabindex="-1">
       Твоё печенье дня
     </h2>
   
@@ -142,6 +138,7 @@
   <h2
     class="celebration-modal__title"
     id="celebration-modal-title"
+    tabindex="-1"
   >
     Ты создала своё чудо!
   </h2>

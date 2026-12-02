@@ -2,7 +2,13 @@ import { startLights } from "./lights.js";
 import { startFrost } from "./frost.js";
 import { startSnow } from "./snow.js";
 
-export function startCelebration({ restore = false } = {}) {
+let isCelebrationModalBound = false;
+
+export function startCelebration({
+  restore = false,
+  showCongratulations = false,
+  onCongratulationsClosed,
+} = {}) {
   const calendarButton = document.querySelector(".calendar__button");
   const calendarLights = document.querySelector(".calendar__lights");
   const winterEffects = document.querySelector(".winter-effects");
@@ -11,6 +17,8 @@ export function startCelebration({ restore = false } = {}) {
   const modal = document.querySelector(".celebration-modal");
   const modalClose = document.querySelector(".celebration-modal__close");
   const modalButton = document.querySelector(".celebration-modal__button");
+  const modalTitle = document.querySelector(".celebration-modal__title");
+  const progressTitle = document.querySelector(".progress__title");
 
   if (
     !calendarButton ||
@@ -19,7 +27,9 @@ export function startCelebration({ restore = false } = {}) {
     !snowContainer ||
     !modal ||
     !modalClose ||
-    !modalButton
+    !modalButton ||
+    !modalTitle ||
+    !progressTitle
   ) {
     return false;
   }
@@ -32,6 +42,35 @@ export function startCelebration({ restore = false } = {}) {
 
   startLights(calendarLights);
 
+  function showCelebrationModal() {
+    modal.showModal();
+    modalTitle.focus();
+  }
+
+  function bindCelebrationModal() {
+    if (isCelebrationModalBound) {
+      return;
+    }
+
+    isCelebrationModalBound = true;
+
+    modalClose.addEventListener("click", () => {
+      modal.close();
+    });
+
+    modalButton.addEventListener("click", () => {
+      modal.close();
+    });
+
+    modal.addEventListener("close", () => {
+      progressTitle.focus();
+
+      if (onCongratulationsClosed) {
+        onCongratulationsClosed();
+      }
+    });
+  }
+
   // Restore celebration
   if (restore) {
     winterEffects.hidden = false;
@@ -41,22 +80,20 @@ export function startCelebration({ restore = false } = {}) {
       startSnow(snowContainer);
     }
 
+    if (showCongratulations) {
+      bindCelebrationModal();
+      showCelebrationModal();
+    }
+
     return true;
   }
 
-  // Modal event listeners
-  modalClose.addEventListener("click", () => {
-    modal.close();
-  });
-
-  modalButton.addEventListener("click", () => {
-    modal.close();
-  });
+  bindCelebrationModal();
 
   // Reduced motion
   if (reducedMotion) {
     startFrost(winterEffects);
-    modal.showModal();
+    showCelebrationModal();
 
     return true;
   }
@@ -71,7 +108,7 @@ export function startCelebration({ restore = false } = {}) {
   }, 3000);
 
   setTimeout(() => {
-    modal.showModal();
+    showCelebrationModal();
   }, 6000);
 
   return true;
