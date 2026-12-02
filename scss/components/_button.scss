@@ -1,0 +1,85 @@
+@use "../abstracts/variables" as vars;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: vars.$radius-md;
+  font-family: vars.$font-family-base;
+  font-size: 16px;
+  font-weight: vars.$font-weight-medium;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color vars.$transition-duration vars.$transition-timing,
+    border-color vars.$transition-duration vars.$transition-timing;
+
+  &:focus-visible {
+    outline: 2px solid vars.$color-accent;
+    outline-offset: 4px;
+  }
+
+  &--primary {
+    background-color: vars.$color-primary;
+    color: vars.$color-surface;
+
+    &:hover {
+      background-color: color-mix(in srgb, vars.$color-primary 88%, black);
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, vars.$color-primary 80%, black);
+    }
+  }
+
+  &--accent {
+    background-color: vars.$color-accent;
+    color: vars.$color-surface;
+
+    &:hover {
+      background-color: color-mix(in srgb, vars.$color-accent 88%, black);
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, vars.$color-accent 80%, black);
+    }
+  }
+
+  &--gold {
+    background-color: vars.$color-gold;
+    color: vars.$color-evening;
+
+    &:hover {
+      background-color: color-mix(in srgb, vars.$color-gold 88%, black);
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, vars.$color-gold 84%, black);
+    }
+  }
+
+  &--light {
+    background-color: vars.$color-surface;
+    border-color: vars.$color-gold;
+    color: vars.$color-primary;
+
+    &:hover {
+      background-color: color-mix(in srgb, vars.$color-surface 88%, vars.$color-gold);
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, vars.$color-surface 80%, vars.$color-gold);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

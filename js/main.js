@@ -38,6 +38,13 @@ let hasSeenCongratulations =
   isCelebrated &&
   savedProgress.hasSeenCongratulations === true;
 
+if (isCelebrated) {
+  document.documentElement.classList.add("is-celebrated");
+  document.body.classList.add("is-celebrated");
+} else {
+  document.documentElement.classList.remove("is-celebrated");
+}
+
 let selectedCookie = null;
 let selectedTask = null;
 

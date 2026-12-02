@@ -1,7 +1,12 @@
+@use "../abstracts/variables" as vars;
 @use "../abstracts/mixins" as mixins;
 
 .main {
   @include mixins.container;
 
   flex: 1;
+
+  @include mixins.respond-to(vars.$breakpoint-mobile) {
+    padding-inline: 12px;
+  }
 }

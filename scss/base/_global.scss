@@ -1,7 +1,6 @@
 @use "../abstracts/variables" as vars;
 
 body {
-  min-width: 320px;
   min-height: 100dvh;
   background-color: vars.$color-background;
   color: vars.$color-text;
@@ -11,6 +10,22 @@ body {
   line-height: 1.5;
   display: flex;
   flex-direction: column;
+}
+
+.header,
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.evening {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: vars.$color-evening;
+  opacity: 0;
+  pointer-events: none;
 }
 
 h1,
@@ -30,4 +45,130 @@ h3 {
 ::selection {
   background-color: vars.$color-accent;
   color: vars.$color-white;
+}
+
+html.is-celebrated,
+body.is-celebrated {
+  .header,
+  .main,
+  .footer {
+    color: vars.$color-evening-muted;
+  }
+
+  .header__logo,
+  .hero__title,
+  .progress__title {
+    color: vars.$color-evening-text;
+  }
+
+  .header__year,
+  .hero__description,
+  .progress__text,
+  .footer__copyright {
+    color: vars.$color-evening-muted;
+  }
+
+  :focus-visible {
+    outline-color: vars.$color-evening-focus;
+  }
+
+  dialog :focus-visible {
+    outline-color: vars.$color-accent;
+  }
+}
+
+body.is-celebrated {
+  .evening {
+    opacity: 1;
+    animation: evening-dim 3s linear both;
+  }
+
+  .header__logo,
+  .hero__title,
+  .progress__title {
+    animation: evening-text-heading 3s step-end both;
+  }
+
+  .header__year,
+  .hero__description,
+  .progress__text,
+  .footer__copyright {
+    animation: evening-text-copy 3s step-end both;
+  }
+}
+
+@keyframes evening-dim {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes evening-text-heading {
+  from {
+    background-color: vars.$color-background;
+    color: vars.$color-primary;
+  }
+
+  to {
+    background-color: transparent;
+    color: vars.$color-evening-text;
+  }
+}
+
+@keyframes evening-text-copy {
+  from {
+    background-color: vars.$color-background;
+    color: vars.$color-text;
+  }
+
+  to {
+    background-color: transparent;
+    color: vars.$color-evening-muted;
+  }
+}
+
+html.is-celebrated {
+  background-color: vars.$color-evening;
+
+  .header,
+  .main,
+  .footer,
+  .header__logo,
+  .hero__title,
+  .progress__title,
+  .header__year,
+  .hero__description,
+  .progress__text,
+  .footer__copyright,
+  .evening {
+    animation: none;
+    transition: none;
+  }
+
+  .evening {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-celebrated {
+    .header,
+    .main,
+    .footer,
+    .header__logo,
+    .hero__title,
+    .progress__title,
+    .header__year,
+    .hero__description,
+    .progress__text,
+    .footer__copyright,
+    .evening {
+      animation: none;
+      transition: none;
+    }
+  }
 }

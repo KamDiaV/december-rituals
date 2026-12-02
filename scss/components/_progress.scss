@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
 
 .progress {
   max-width: 400px;
@@ -6,12 +7,24 @@
   padding-bottom: 60px;
   text-align: center;
 
+  @include mixins.respond-to(vars.$breakpoint-tablet) {
+    padding-bottom: 32px;
+  }
+
+  @media (max-height: 700px) {
+    padding-bottom: 24px;
+  }
+
   &__title {
+    width: fit-content;
+    margin-inline: auto;
     margin-bottom: 16px;
     font-size: clamp(28px, 4vw, 36px);
   }
 
   &__text {
+    width: fit-content;
+    margin-inline: auto;
     margin-bottom: 16px;
     font-size: 14px;
   }
@@ -41,5 +54,41 @@
       border-radius: vars.$radius-md;
       background-color: vars.$color-primary;
     }
+  }
+}
+
+body.is-celebrated .progress__bar {
+  background-color: vars.$color-evening-track;
+  transition: background-color 3s ease;
+
+  &::-webkit-progress-bar {
+    background-color: vars.$color-evening-track;
+  }
+
+  &::-webkit-progress-value {
+    background-color: vars.$color-evening-progress;
+    transition:
+      width vars.$transition-duration,
+      background-color 3s ease;
+  }
+
+  &::-moz-progress-bar {
+    background-color: vars.$color-evening-progress;
+  }
+}
+
+html.is-celebrated .progress__bar,
+html.is-celebrated .progress__bar::-webkit-progress-value {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__bar::-webkit-progress-value {
+    transition: none;
+  }
+
+  body.is-celebrated .progress__bar,
+  body.is-celebrated .progress__bar::-webkit-progress-value {
+    transition: none;
   }
 }

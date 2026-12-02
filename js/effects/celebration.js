@@ -1,5 +1,4 @@
 import { startLights } from "./lights.js";
-import { startFrost } from "./frost.js";
 import { startSnow } from "./snow.js";
 
 let isCelebrationModalBound = false;
@@ -40,8 +39,6 @@ export function startCelebration({
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  startLights(calendarLights);
-
   function showCelebrationModal() {
     modal.showModal();
     modalTitle.focus();
@@ -71,14 +68,27 @@ export function startCelebration({
     });
   }
 
-  // Restore celebration
-  if (restore) {
-    winterEffects.hidden = false;
-    winterEffects.classList.add("winter-effects--active");
-
-    if (!reducedMotion) {
-      startSnow(snowContainer);
+  function showEvening({ immediate = false } = {}) {
+    if (immediate) {
+      document.documentElement.classList.add("is-celebrated");
     }
+
+    document.body.classList.add("is-celebrated");
+  }
+
+  function showSnow() {
+    if (reducedMotion) {
+      return;
+    }
+
+    winterEffects.hidden = false;
+    startSnow(snowContainer);
+  }
+
+  if (restore) {
+    showEvening({ immediate: true });
+    startLights(calendarLights);
+    showSnow();
 
     if (showCongratulations) {
       bindCelebrationModal();
@@ -90,22 +100,23 @@ export function startCelebration({
 
   bindCelebrationModal();
 
-  // Reduced motion
   if (reducedMotion) {
-    startFrost(winterEffects);
+    showEvening({ immediate: true });
+    startLights(calendarLights);
     showCelebrationModal();
 
     return true;
   }
 
-  // Celebration sequence
+  showEvening();
+
   setTimeout(() => {
-    startFrost(winterEffects);
+    startLights(calendarLights);
   }, 1000);
 
   setTimeout(() => {
-    startSnow(snowContainer);
-  }, 3000);
+    showSnow();
+  }, 2000);
 
   setTimeout(() => {
     showCelebrationModal();

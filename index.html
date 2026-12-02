@@ -7,11 +7,24 @@
   <meta name="description" content="Новогодний адвент-календарь с 25 печеньями и ежедневными заданиями.">
 
   <title>December Rituals — Advent Calendar</title>
+
+  <script>
+    try {
+      const savedProgress = JSON.parse(
+        localStorage.getItem("december-rituals-v1")
+      );
+
+      if (savedProgress && savedProgress.isCelebrated === true) {
+        document.documentElement.classList.add("is-celebrated");
+      }
+    } catch (error) {}
+  </script>
 </head>
 <body>
 
+  <div class="evening" aria-hidden="true"></div>
+
   <div class="winter-effects" aria-hidden="true" hidden>
-    <div class="winter-effects__texture"></div>
     <div class="winter-effects__snow" hidden></div>
   </div>
 
@@ -49,7 +62,7 @@
         <div class="calendar__lights" aria-hidden="true" hidden></div>
       </div>
     
-      <button class="button calendar__button" type="button" hidden>
+      <button class="button button--gold calendar__button" type="button" hidden>
         Украсить ёлку
       </button>
 
@@ -106,11 +119,11 @@
       <p class="cookie-modal__description"></p>
     </div>
   
-    <button class="button cookie-modal__open" type="button">
+    <button class="button button--primary cookie-modal__open" type="button">
       Разломить печенье
     </button>
   
-    <button class="button cookie-modal__complete" type="button" hidden>
+    <button class="button button--accent cookie-modal__complete" type="button" hidden>
       Отметить выполненным
     </button>
   </dialog>
@@ -153,7 +166,7 @@
     С Новым 2027 годом!
   </p>
 
-  <button class="button celebration-modal__button" type="button">
+  <button class="button button--light celebration-modal__button" type="button">
     Полюбоваться ёлочкой
   </button>
 </dialog>

@@ -5,19 +5,32 @@
   @include mixins.container;
 
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  row-gap: 8px;
   padding-block: 24px;
   border-bottom: 1px solid vars.$color-gold;
 
+  @include mixins.respond-to(vars.$breakpoint-tablet) {
+    padding-block: 16px;
+  }
+
+  @include mixins.respond-to(vars.$breakpoint-mobile) {
+    padding-inline: 12px;
+  }
+
   &__logo {
+    min-width: 0;
+    max-width: 100%;
     color: vars.$color-primary;
     font-family: vars.$font-family-heading;
-    font-size: 28px;
+    font-size: clamp(22px, 4vw, 28px);
     font-weight: vars.$font-weight-semibold;
   }
 
   &__year {
+    margin-left: auto;
     font-size: 14px;
     letter-spacing: 0.15em;
   }

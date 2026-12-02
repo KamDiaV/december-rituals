@@ -44,3 +44,20 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie {
+    transition: none;
+
+    &:not(:disabled):hover {
+      transform: translate(-50%, -50%)
+        rotate(var(--rotation, 0deg))
+        scale(var(--scale, 1));
+    }
+
+    &--completed,
+    &--completed:not(:disabled):hover {
+      transform: translate(-50%, -50%);
+    }
+  }
+}

@@ -1,35 +1,11 @@
+@use "../abstracts/variables" as vars;
+
 .winter-effects {
   position: fixed;
   inset: 0;
   z-index: 10;
   overflow: hidden;
   pointer-events: none;
-
-  background: radial-gradient(
-    ellipse at center,
-    transparent 30%,
-    rgba(22, 34, 46, 0.15) 65%,
-    rgba(22, 34, 46, 0.45) 100%
-  );
-
-  &__texture {
-    position: absolute;
-    inset: 0;
-    background-image: url("../../assets/images/decorations/frost.webp");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
-    opacity: 0;
-    transform: scale(1.12);
-    transition:
-      opacity 4s ease,
-      transform 5s ease;
-  }
-
-  &--active &__texture {
-    opacity: 0.9;
-    transform: scale(1);
-  }
 
   &__snow {
     position: absolute;
@@ -46,7 +22,7 @@
     width: var(--size);
     aspect-ratio: 1;
     border-radius: 50%;
-    background-color: #fff;
+    background-color: vars.$color-white;
     opacity: var(--opacity);
 
     animation: snowfall
@@ -71,10 +47,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .winter-effects__texture {
-    transition: none;
-  }
-
   .winter-effects__snow {
     display: none;
   }

@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
 
 .celebration-modal {
   position: fixed;
@@ -6,12 +7,20 @@
   width: min(500px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: clamp(32px, 5vw, 48px);
+  padding: clamp(12px, 3vw, 28px) clamp(32px, 5vw, 48px) clamp(32px, 5vw, 48px);
   overflow-y: auto;
-  border: 1px solid #c7a05b;
-  border-radius: 16px;
-  background-color: #f5efe3;
-  color: #234b39;
+
+  @include mixins.respond-to(vars.$breakpoint-mobile) {
+    padding-inline: 16px;
+  }
+
+  @media (max-height: 700px) {
+    padding: 16px 16px 20px;
+  }
+  border: 1px solid vars.$color-gold;
+  border-radius: vars.$radius-lg;
+  background-color: vars.$color-background;
+  color: vars.$color-primary;
   text-align: center;
 
   &[open] {
@@ -23,12 +32,17 @@
   }
 
   &__close {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    padding: 4px 8px;
+    position: sticky;
+    top: 8px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 0 4px auto;
+    padding: 0;
     border: none;
-    background-color: transparent;
+    background-color: vars.$color-background;
     color: inherit;
     font-size: 28px;
     line-height: 1;
@@ -47,29 +61,21 @@
       content: "";
       width: 60px;
       height: 1px;
-      background-color: #c7a05b;
+      background-color: vars.$color-gold;
     }
 
     span {
       width: 28px;
       aspect-ratio: 1;
-      background-color: #c7a05b;
-      clip-path: polygon(
-        50% 0%,
-        60% 40%,
-        100% 50%,
-        60% 60%,
-        50% 100%,
-        40% 60%,
-        0% 50%,
-        40% 40%
-      );
+      background-color: vars.$color-gold;
+      @include mixins.four-point-star;
     }
   }
 
   &__subtitle {
     margin-bottom: 16px;
-    color: #987746;
+    padding-inline: 40px;
+    color: vars.$color-gold-dark;
     font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -77,9 +83,11 @@
 
   &__title {
     margin-bottom: 24px;
+    padding-inline: 40px;
     font-family: vars.$font-family-heading;
     font-size: clamp(32px, 5vw, 44px);
     line-height: 1.2;
+    overflow-wrap: break-word;
   }
 
   &__text {
@@ -109,6 +117,32 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-height: 700px) {
+  .celebration-modal {
+    &__divider {
+      margin-bottom: 12px;
+    }
+
+    &__subtitle {
+      margin-bottom: 8px;
+    }
+
+    &__title {
+      margin-bottom: 12px;
+      font-size: clamp(26px, 6vw, 34px);
+    }
+
+    &__text {
+      margin-bottom: 12px;
+    }
+
+    &__wish {
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
   }
 }
 
