@@ -1,13 +1,13 @@
-import bow from "../assets/images/decorations/bow.png";
-import ornamentRed from "../assets/images/decorations/ornament-red.png";
-import ornamentGold from "../assets/images/decorations/ornament-gold.png";
-import ornamentIvory from "../assets/images/decorations/ornament-ivory.png";
-import bell from "../assets/images/decorations/bell.png";
-import nutcracker from "../assets/images/decorations/nutcracker.png";
-import ballerina from "../assets/images/decorations/ballerina.png";
-import swan from "../assets/images/decorations/swan.png";
-import drum from "../assets/images/decorations/drum.png";
-import slippers from "../assets/images/decorations/slippers.png";
+import bow from "../assets/images/decorations/bow.webp";
+import ornamentRed from "../assets/images/decorations/ornament-red.webp";
+import ornamentGold from "../assets/images/decorations/ornament-gold.webp";
+import ornamentIvory from "../assets/images/decorations/ornament-ivory.webp";
+import bell from "../assets/images/decorations/bell.webp";
+import nutcracker from "../assets/images/decorations/nutcracker.webp";
+import ballerina from "../assets/images/decorations/ballerina.webp";
+import swan from "../assets/images/decorations/swan.webp";
+import drum from "../assets/images/decorations/drum.webp";
+import slippers from "../assets/images/decorations/slippers.webp";
 
 export const decorations = [
   { id: "bow", image: bow, alt: "Бархатный бант" },

@@ -93,13 +93,13 @@
     aspect-ratio: 1;
     margin-inline: auto;
     margin-bottom: 24px;
-    background-image: url("../../assets/images/illustrations/cookie.png");
+    background-image: url("../../assets/images/illustrations/cookie.webp");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
 
     &--opened {
-      background-image: url("../../assets/images/illustrations/cookie-open.png");
+      background-image: url("../../assets/images/illustrations/cookie-open.webp");
     }
   }
 
