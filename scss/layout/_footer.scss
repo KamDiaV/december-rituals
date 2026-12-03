@@ -13,8 +13,43 @@
   }
 
   &__copyright {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
+  }
+
+  &__credit,
+  &__links {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  &__separator {
+    margin-inline: 0.45em;
+  }
+
+  &__link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 3px;
+    transition: color vars.$transition-duration vars.$transition-timing;
+
+    &:hover,
+    &:focus-visible {
+      color: vars.$color-accent;
+    }
+  }
+}
+
+body.is-celebrated .footer__link:hover,
+body.is-celebrated .footer__link:focus-visible {
+  color: vars.$color-gold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__link {
+    transition: none;
   }
 }
