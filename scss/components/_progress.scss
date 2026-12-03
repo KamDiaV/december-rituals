@@ -16,15 +16,11 @@
   }
 
   &__title {
-    width: fit-content;
-    margin-inline: auto;
     margin-bottom: 16px;
     font-size: clamp(28px, 4vw, 36px);
   }
 
   &__text {
-    width: fit-content;
-    margin-inline: auto;
     margin-bottom: 16px;
     font-size: 14px;
   }

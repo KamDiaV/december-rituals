@@ -7,15 +7,16 @@
   width: min(500px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: clamp(12px, 3vw, 28px) clamp(32px, 5vw, 48px) clamp(32px, 5vw, 48px);
+  padding: 32px clamp(32px, 5vw, 48px);
   overflow-y: auto;
+  @include mixins.hide-scrollbar;
 
   @include mixins.respond-to(vars.$breakpoint-mobile) {
-    padding-inline: 16px;
+    padding: 24px 16px;
   }
 
   @media (max-height: 700px) {
-    padding: 16px 16px 20px;
+    padding: 20px 16px;
   }
   border: 1px solid vars.$color-gold;
   border-radius: vars.$radius-lg;
@@ -33,20 +34,42 @@
 
   &__close {
     position: sticky;
-    top: 8px;
+    top: 0;
     z-index: 2;
     display: grid;
     place-items: center;
     width: 36px;
     height: 36px;
-    margin: 0 0 4px auto;
+    margin: 0 calc(20px - clamp(32px, 5vw, 48px)) -36px auto;
     padding: 0;
     border: none;
     background-color: vars.$color-background;
     color: inherit;
     font-size: 28px;
     line-height: 1;
+    transform: translateY(-12px);
     cursor: pointer;
+  }
+
+  @include mixins.respond-to(vars.$breakpoint-mobile) {
+    &__close {
+      margin-right: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (max-height: 700px) {
+    &__close {
+      margin-right: 4px;
+      transform: none;
+    }
+  }
+
+  @media (max-width: vars.$breakpoint-mobile) and (max-height: 700px) {
+    &__close {
+      margin-right: 0;
+      transform: translateY(-4px);
+    }
   }
 
   &__divider {

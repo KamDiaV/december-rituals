@@ -7,20 +7,21 @@
   max-width: 460px;
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: 12px 32px 32px;
+  padding: 32px;
   border: 1px solid vars.$color-gold;
   border-radius: vars.$radius-lg;
   background-color: vars.$color-surface;
   color: vars.$color-text;
   text-align: center;
   overflow-y: auto;
+  @include mixins.hide-scrollbar;
 
   @include mixins.respond-to(vars.$breakpoint-mobile) {
-    padding-inline: 16px;
+    padding: 24px 16px;
   }
 
   @media (max-height: 700px) {
-    padding: 16px 16px 20px;
+    padding: 20px 16px;
   }
 
   &::backdrop {
@@ -50,22 +51,44 @@
 
   &__close {
     position: sticky;
-    top: 8px;
+    top: 0;
     z-index: 2;
     display: grid;
     place-items: center;
     width: 36px;
     height: 36px;
-    margin: 0 0 4px auto;
+    margin: 0 -12px -36px auto;
     padding: 0;
     border: none;
     background-color: vars.$color-surface;
     font-size: 28px;
     line-height: 1;
+    transform: translateY(-12px);
     transition: color vars.$transition-duration;
 
     &:hover {
       color: vars.$color-accent;
+    }
+  }
+
+  @include mixins.respond-to(vars.$breakpoint-mobile) {
+    &__close {
+      margin-right: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (max-height: 700px) {
+    &__close {
+      margin-right: 4px;
+      transform: none;
+    }
+  }
+
+  @media (max-width: vars.$breakpoint-mobile) and (max-height: 700px) {
+    &__close {
+      margin-right: 0;
+      transform: translateY(-4px);
     }
   }
 

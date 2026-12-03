@@ -29,6 +29,15 @@
   );
 }
 
+// Hide the scrollbar without disabling scrolling
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 // Responsive design
 @mixin respond-to($breakpoint) {
   @media (max-width: $breakpoint) {

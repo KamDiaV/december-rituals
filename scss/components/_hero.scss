@@ -14,7 +14,6 @@
   }
 
   &__title {
-    width: fit-content;
     max-width: 800px;
     margin-inline: auto;
     margin-bottom: 20px;
@@ -22,7 +21,6 @@
   }
 
   &__description {
-    width: fit-content;
     max-width: 480px;
     margin-inline: auto;
     font-size: clamp(14px, 2vw, 16px);

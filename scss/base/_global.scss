@@ -1,4 +1,10 @@
 @use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+html,
+body {
+  @include mixins.hide-scrollbar;
+}
 
 body {
   min-height: 100dvh;
@@ -40,6 +46,12 @@ h3 {
 :focus-visible {
   outline: 2px solid vars.$color-accent;
   outline-offset: 4px;
+}
+
+.progress__title:focus,
+.cookie-modal__title:focus,
+.celebration-modal__title:focus {
+  outline: none;
 }
 
 ::selection {
@@ -86,14 +98,14 @@ body.is-celebrated {
   .header__logo,
   .hero__title,
   .progress__title {
-    animation: evening-text-heading 3s step-end both;
+    animation: evening-text-heading 3s linear both;
   }
 
   .header__year,
   .hero__description,
   .progress__text,
   .footer__copyright {
-    animation: evening-text-copy 3s step-end both;
+    animation: evening-text-copy 3s linear both;
   }
 }
 
@@ -108,26 +120,46 @@ body.is-celebrated {
 }
 
 @keyframes evening-text-heading {
-  from {
-    background-color: vars.$color-background;
+  0% {
     color: vars.$color-primary;
+    opacity: 1;
   }
 
-  to {
-    background-color: transparent;
+  15% {
+    color: vars.$color-primary;
+    opacity: 0;
+  }
+
+  70% {
     color: vars.$color-evening-text;
+    opacity: 0;
+  }
+
+  100% {
+    color: vars.$color-evening-text;
+    opacity: 1;
   }
 }
 
 @keyframes evening-text-copy {
-  from {
-    background-color: vars.$color-background;
+  0% {
     color: vars.$color-text;
+    opacity: 1;
   }
 
-  to {
-    background-color: transparent;
+  15% {
+    color: vars.$color-text;
+    opacity: 0;
+  }
+
+  70% {
     color: vars.$color-evening-muted;
+    opacity: 0;
+  }
+
+  100% {
+    color: vars.$color-evening-muted;
+    opacity: 1;
   }
 }
 
