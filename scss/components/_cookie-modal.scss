@@ -69,17 +69,6 @@
     }
   }
 
-  &__date {
-    margin-bottom: 12px;
-    padding-top: 8px;
-    padding-inline: 8px;
-    color: vars.$color-accent;
-    font-size: 12px;
-    font-weight: vars.$font-weight-medium;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
   &__title {
     margin-bottom: 20px;
     padding-inline: 40px;
@@ -99,6 +88,7 @@
     background-size: contain;
 
     &--opened {
+      margin-top: -47px;
       background-image: url("../../assets/images/illustrations/cookie-open.webp");
     }
   }
@@ -137,6 +127,10 @@
     &__illustration {
       max-width: 180px;
       margin-bottom: 16px;
+
+      &--opened {
+        margin-top: -34px;
+      }
     }
 
     &__fortune {

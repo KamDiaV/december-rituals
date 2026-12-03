@@ -11,7 +11,6 @@ const cookiesContainer = document.querySelector(".calendar__cookies");
 
 const modal = document.querySelector(".cookie-modal");
 const modalClose = document.querySelector(".cookie-modal__close");
-const modalDate = document.querySelector(".cookie-modal__date");
 const modalTitle = document.querySelector(".cookie-modal__title");
 const modalIllustration = document.querySelector(".cookie-modal__illustration");
 const modalFortune = document.querySelector(".cookie-modal__fortune");
@@ -82,7 +81,6 @@ function openCookieModal(cookie) {
     return;
   }
 
-  modalDate.textContent = "Декабрьский ритуал";
   modalTitle.textContent = "Твоё печенье";
 
   modalIllustration.classList.remove(
