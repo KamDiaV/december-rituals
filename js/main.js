@@ -33,6 +33,15 @@ const resetConfirm = document.querySelector(".reset-modal__confirm");
 const resetCancel = document.querySelector(".reset-modal__cancel");
 const resetError = document.querySelector(".reset-modal__error");
 
+const decorationModal = document.querySelector(".decoration-modal");
+const decorationModalClose = document.querySelector(".decoration-modal .cookie-modal__close");
+const decorationModalTitle = document.querySelector(".decoration-modal .cookie-modal__title");
+const decorationModalImage = document.querySelector(".decoration-modal__image");
+const decorationModalName = document.querySelector(".decoration-modal__name");
+const decorationModalDescription = document.querySelector(".decoration-modal__description");
+const decorationModalTask = document.querySelector(".decoration-modal__task");
+const decorationModalButton = document.querySelector(".decoration-modal__button");
+
 // State
 const savedProgress = loadProgress();
 
@@ -55,6 +64,7 @@ if (isCelebrated) {
 
 let selectedCookie = null;
 let selectedTask = null;
+let decorationModalCookie = null;
 
 // Save state
 function saveState() {
@@ -154,7 +164,7 @@ function revealTask() {
 }
 
 // Apply decoration
-function applyDecoration(cookie, decoration) {
+function applyDecoration(cookie, decoration, task) {
   cookie.classList.remove("cookie--opened");
 
   cookie.classList.add("cookie--completed");
@@ -164,13 +174,48 @@ function applyDecoration(cookie, decoration) {
     `url("${decoration.image}")`
   );
 
-  cookie.tabIndex = -1;
-  cookie.setAttribute("aria-disabled", "true");
+  cookie.tabIndex = 0;
+  cookie.removeAttribute("aria-disabled");
+
+  const name = decoration.name;
+  const taskTitle = task && task.title;
 
   cookie.setAttribute(
     "aria-label",
-    `${decoration.alt}. Задание выполнено`
+    taskTitle
+      ? `${name}. Задание «${taskTitle}» выполнено`
+      : `${name}. Задание выполнено`
   );
+}
+
+function openDecorationModal(cookie) {
+  const cookieIndex = Number(cookie.dataset.id) - 1;
+  const completedCookie = completedCookies.find(
+    (item) => item.cookieIndex === cookieIndex
+  );
+
+  if (!completedCookie) {
+    return;
+  }
+
+  const decoration = decorations.find(
+    (item) => item.id === completedCookie.decorationId
+  );
+  const task = tasks[cookieIndex];
+
+  if (!decoration || !task) {
+    return;
+  }
+
+  decorationModalImage.src = decoration.image;
+  decorationModalImage.alt = "";
+  decorationModalName.textContent = decoration.name;
+  decorationModalDescription.textContent = decoration.description;
+  decorationModalTask.textContent = task.title;
+  decorationModalCookie = cookie;
+
+  decorationModal.showModal();
+  decorationModalTitle.focus();
 }
 
 // Complete cookie
@@ -194,7 +239,7 @@ function completeCookie(cookie) {
     return false;
   }
 
-  applyDecoration(cookie, decoration);
+  applyDecoration(cookie, decoration, tasks[cookieIndex]);
 
   openedCookies.delete(cookieIndex);
 
@@ -276,7 +321,7 @@ function restoreCookieState(cookie, cookieIndex) {
     );
 
     if (decoration) {
-      applyDecoration(cookie, decoration);
+      applyDecoration(cookie, decoration, tasks[cookieIndex]);
       return;
     }
   }
@@ -330,6 +375,11 @@ cookiePositions.forEach((position, index) => {
   restoreCookieState(cookie, index);
 
   cookie.addEventListener("click", () => {
+    if (cookie.classList.contains("cookie--completed")) {
+      openDecorationModal(cookie);
+      return;
+    }
+
     openCookieModal(cookie);
   });
 
@@ -351,6 +401,27 @@ modal.addEventListener("close", () => {
 });
 
 calendarButton.addEventListener("click", celebrate);
+
+decorationModalClose.addEventListener("click", () => {
+  decorationModal.close();
+});
+
+decorationModalButton.addEventListener("click", () => {
+  decorationModal.close();
+});
+
+decorationModal.addEventListener("close", () => {
+  const cookie = decorationModalCookie;
+  decorationModalCookie = null;
+
+  if (!cookie) {
+    return;
+  }
+
+  window.setTimeout(() => {
+    cookie.focus();
+  }, 0);
+});
 
 function openResetModal() {
   resetError.hidden = true;

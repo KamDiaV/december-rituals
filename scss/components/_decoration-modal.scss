@@ -1,0 +1,65 @@
+@use "../abstracts/variables" as vars;
+
+.decoration-modal {
+  &__image {
+    width: min(200px, 100%);
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin-inline: auto;
+    margin-bottom: 16px;
+  }
+
+  &__name {
+    margin-bottom: 8px;
+    font-family: vars.$font-family-heading;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  &__description {
+    margin-bottom: 20px;
+    font-family: vars.$font-family-heading;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  &__task {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  &__status {
+    margin-bottom: 24px;
+    color: vars.$color-accent;
+    font-size: 12px;
+    font-weight: vars.$font-weight-medium;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__button {
+    width: 100%;
+  }
+}
+
+@media (max-height: 700px) {
+  .decoration-modal {
+    &__image {
+      width: min(160px, 100%);
+      margin-bottom: 12px;
+    }
+
+    &__description {
+      margin-bottom: 12px;
+    }
+
+    &__status {
+      margin-bottom: 16px;
+    }
+  }
+}

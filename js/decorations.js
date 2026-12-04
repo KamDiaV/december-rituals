@@ -10,14 +10,64 @@ import drum from "../assets/images/decorations/drum.webp";
 import slippers from "../assets/images/decorations/slippers.webp";
 
 export const decorations = [
-  { id: "bow", image: bow, alt: "Бархатный бант" },
-  { id: "ornament-red", image: ornamentRed, alt: "Бордовый шар" },
-  { id: "ornament-gold", image: ornamentGold, alt: "Золотой шар" },
-  { id: "ornament-ivory", image: ornamentIvory, alt: "Жемчужный шар" },
-  { id: "bell", image: bell, alt: "Колокольчик" },
-  { id: "nutcracker", image: nutcracker, alt: "Щелкунчик" },
-  { id: "ballerina", image: ballerina, alt: "Балерина" },
-  { id: "swan", image: swan, alt: "Лебедь" },
-  { id: "drum", image: drum, alt: "Барабан" },
-  { id: "slippers", image: slippers, alt: "Балетные пуанты" },
+  {
+    id: "bow",
+    image: bow,
+    name: "Бархатный бант",
+    description: "Символ тепла, уюта и праздничного настроения.",
+  },
+  {
+    id: "ornament-red",
+    image: ornamentRed,
+    name: "Бордовый шар",
+    description: "В бордовом шаре тлеет уютный огонь камина.",
+  },
+  {
+    id: "ornament-gold",
+    image: ornamentGold,
+    name: "Золотой шар",
+    description: "Золотой шар поймал свет рождественской звезды.",
+  },
+  {
+    id: "ornament-ivory",
+    image: ornamentIvory,
+    name: "Жемчужный шар",
+    description: "Жемчужный шар светится, как первый снег у окна.",
+  },
+  {
+    id: "bell",
+    image: bell,
+    name: "Колокольчик",
+    description: "Маленький колокольчик зовёт к новогоднему столу.",
+  },
+  {
+    id: "nutcracker",
+    image: nutcracker,
+    name: "Щелкунчик",
+    description: "Маленький хранитель новогодних чудес.",
+  },
+  {
+    id: "ballerina",
+    image: ballerina,
+    name: "Балерина",
+    description: "Балерина замерла в тихом танце при свечах.",
+  },
+  {
+    id: "swan",
+    image: swan,
+    name: "Лебедь",
+    description: "Воплощение изящества и волшебства зимней сказки.",
+  },
+  {
+    id: "drum",
+    image: drum,
+    name: "Барабан",
+    description: "Старый барабан отбивает мягкий ритм праздника.",
+  },
+  {
+    id: "slippers",
+    image: slippers,
+    name: "Балетные пуанты",
+    description: "Пуанты ждут у камина после волшебного танца.",
+  },
 ];

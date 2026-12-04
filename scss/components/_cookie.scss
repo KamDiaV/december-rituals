@@ -37,7 +37,7 @@
   &--completed {
     background-image: var(--decoration-image);
     transform: translate(-50%, -50%);
-    cursor: default;
+    cursor: pointer;
   
     &:not(:disabled):hover {
       transform: translate(-50%, -50%);
