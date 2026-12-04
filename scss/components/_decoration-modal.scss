@@ -27,19 +27,32 @@
   }
 
   &__task {
-    margin-bottom: 8px;
-    font-size: 16px;
-    line-height: 1.5;
-    overflow-wrap: break-word;
+    margin-bottom: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(vars.$color-gold, 0.8);
   }
 
   &__status {
-    margin-bottom: 24px;
+    margin-bottom: 8px;
     color: vars.$color-accent;
     font-size: 12px;
     font-weight: vars.$font-weight-medium;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  &__task-title {
+    margin-bottom: 8px;
+    font-family: vars.$font-family-heading;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  &__task-text {
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
   }
 
   &__button {
@@ -58,8 +71,9 @@
       margin-bottom: 12px;
     }
 
-    &__status {
+    &__task {
       margin-bottom: 16px;
+      padding-top: 12px;
     }
   }
 }

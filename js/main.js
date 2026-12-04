@@ -39,7 +39,8 @@ const decorationModalTitle = document.querySelector(".decoration-modal .cookie-m
 const decorationModalImage = document.querySelector(".decoration-modal__image");
 const decorationModalName = document.querySelector(".decoration-modal__name");
 const decorationModalDescription = document.querySelector(".decoration-modal__description");
-const decorationModalTask = document.querySelector(".decoration-modal__task");
+const decorationModalTaskTitle = document.querySelector(".decoration-modal__task-title");
+const decorationModalTaskText = document.querySelector(".decoration-modal__task-text");
 const decorationModalButton = document.querySelector(".decoration-modal__button");
 
 // State
@@ -211,7 +212,8 @@ function openDecorationModal(cookie) {
   decorationModalImage.alt = "";
   decorationModalName.textContent = decoration.name;
   decorationModalDescription.textContent = decoration.description;
-  decorationModalTask.textContent = task.title;
+  decorationModalTaskTitle.textContent = task.title;
+  decorationModalTaskText.textContent = task.task;
   decorationModalCookie = cookie;
 
   decorationModal.showModal();
