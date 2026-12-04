@@ -11,12 +11,8 @@ const bundledTracks = import.meta.glob(
 
 const trackUrl = Object.values(bundledTracks)[0] || TRACK_PATH;
 
-const LABELS = {
-  idle: "Включить музыку",
-  paused: "Продолжить музыку",
-  ended: "Включить музыку",
-  playing: "Приостановить музыку",
-};
+const LABEL_PLAY = "Включить музыку";
+const LABEL_STOP = "Выключить музыку";
 
 let audio = null;
 let phase = "idle";
@@ -161,14 +157,17 @@ export function bindMusicControl(button) {
     const playing = state === "playing";
 
     button.setAttribute("aria-pressed", playing ? "true" : "false");
-    button.setAttribute("aria-label", LABELS[state] || LABELS.idle);
+    button.setAttribute(
+      "aria-label",
+      playing ? LABEL_STOP : LABEL_PLAY
+    );
 
     if (onIcon) {
-      onIcon.hidden = !playing;
+      onIcon.toggleAttribute("hidden", !playing);
     }
 
     if (offIcon) {
-      offIcon.hidden = playing;
+      offIcon.toggleAttribute("hidden", playing);
     }
   }
 
