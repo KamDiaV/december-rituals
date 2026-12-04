@@ -5,6 +5,7 @@ import { getNextDecoration } from "./decoration-utils.js";
 import { tasks } from "./tasks.js";
 import { saveProgress, loadProgress, clearProgress } from "./storage.js";
 import { startCelebration } from "./effects/celebration.js";
+import { bindMusicControl, startMusic, stopMusic } from "./effects/music.js";
 
 // DOM elements
 const cookiesContainer = document.querySelector(".calendar__cookies");
@@ -24,6 +25,7 @@ const progressText = document.querySelector(".progress__text");
 const progressBar = document.querySelector(".progress__bar");
 const calendarButton = document.querySelector(".calendar__button");
 const restartButton = document.querySelector(".progress__restart");
+const musicButton = document.querySelector(".progress__music");
 
 const resetModal = document.querySelector(".reset-modal");
 const resetModalClose = document.querySelector(".reset-modal .cookie-modal__close");
@@ -221,6 +223,7 @@ function updateProgress() {
     completedCount !== totalTasks || isCelebrated;
 
   restartButton.hidden = !isCelebrated;
+  musicButton.hidden = !isCelebrated;
 }
 
 // Complete task
@@ -300,6 +303,8 @@ function celebrate() {
     return;
   }
 
+  startMusic();
+
   isCelebrated = true;
 
   saveState();
@@ -364,8 +369,11 @@ function confirmReset() {
     return;
   }
 
+  stopMusic();
   window.location.reload();
 }
+
+bindMusicControl(musicButton);
 
 restartButton.addEventListener("click", openResetModal);
 

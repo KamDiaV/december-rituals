@@ -88,6 +88,24 @@
         aria-label="Количество выполненных заданий"
       ></progress>
 
+      <button
+        class="progress__music"
+        type="button"
+        hidden
+        aria-pressed="false"
+        aria-label="Включить музыку"
+      >
+        <svg class="progress__music-icon progress__music-icon--off" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M4 9.5h3.2L12 5.2v13.6l-4.8-4.3H4z" />
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M16 10.2 20 14.2M20 10.2 16 14.2" />
+        </svg>
+        <svg class="progress__music-icon progress__music-icon--on" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path fill="currentColor" d="M4 9.5h3.2L12 5.2v13.6l-4.8-4.3H4z" />
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M15.4 9.1a3.8 3.8 0 0 1 0 5.8" />
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M17.8 6.8a7 7 0 0 1 0 10.4" />
+        </svg>
+      </button>
+
       <button class="button button--light progress__restart" type="button" hidden>
         Начать заново
       </button>

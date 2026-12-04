@@ -52,6 +52,37 @@
     }
   }
 
+  &__music {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 16px auto 0;
+    padding: 0;
+    border: 1px solid vars.$color-gold;
+    border-radius: 50%;
+    background-color: vars.$color-surface;
+    color: vars.$color-primary;
+    cursor: pointer;
+    transition: background-color vars.$transition-duration vars.$transition-timing;
+
+    &:hover {
+      background-color: color-mix(in srgb, vars.$color-surface 88%, vars.$color-gold);
+    }
+
+    &:focus-visible {
+      outline: 2px solid vars.$color-accent;
+      outline-offset: 4px;
+    }
+  }
+
+  &__music-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
   &__restart {
     margin-top: 24px;
   }
@@ -83,6 +114,10 @@ html.is-celebrated .progress__bar::-webkit-progress-value {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .progress__music {
+    transition: none;
+  }
+
   .progress__bar::-webkit-progress-value {
     transition: none;
   }
