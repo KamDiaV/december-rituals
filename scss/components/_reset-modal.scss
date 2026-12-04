@@ -1,0 +1,44 @@
+@use "../abstracts/variables" as vars;
+
+.reset-modal {
+  &__text {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  &__error {
+    margin-top: -8px;
+    margin-bottom: 16px;
+    color: vars.$color-accent;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__confirm,
+  &__cancel {
+    width: 100%;
+  }
+}
+
+@media (max-height: 700px) {
+  .reset-modal {
+    &__text {
+      margin-bottom: 16px;
+    }
+
+    &__error {
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+
+    &__actions {
+      gap: 8px;
+    }
+  }
+}

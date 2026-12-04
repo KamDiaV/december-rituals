@@ -97,6 +97,18 @@ export function saveProgress(
   }
 }
 
+export function clearProgress() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+
+    return localStorage.getItem(STORAGE_KEY) === null;
+  } catch (error) {
+    console.warn("Unable to clear progress:", error);
+
+    return false;
+  }
+}
+
 export function loadProgress() {
   try {
     const savedState = localStorage.getItem(STORAGE_KEY);

@@ -3,7 +3,7 @@ import { cookiePositions } from "./cookie-positions.js";
 import { decorations } from "./decorations.js";
 import { getNextDecoration } from "./decoration-utils.js";
 import { tasks } from "./tasks.js";
-import { saveProgress, loadProgress } from "./storage.js";
+import { saveProgress, loadProgress, clearProgress } from "./storage.js";
 import { startCelebration } from "./effects/celebration.js";
 
 // DOM elements
@@ -23,6 +23,13 @@ const modalComplete = document.querySelector(".cookie-modal__complete");
 const progressText = document.querySelector(".progress__text");
 const progressBar = document.querySelector(".progress__bar");
 const calendarButton = document.querySelector(".calendar__button");
+const restartButton = document.querySelector(".progress__restart");
+
+const resetModal = document.querySelector(".reset-modal");
+const resetModalClose = document.querySelector(".reset-modal .cookie-modal__close");
+const resetConfirm = document.querySelector(".reset-modal__confirm");
+const resetCancel = document.querySelector(".reset-modal__cancel");
+const resetError = document.querySelector(".reset-modal__error");
 
 // State
 const savedProgress = loadProgress();
@@ -212,6 +219,8 @@ function updateProgress() {
 
   calendarButton.hidden =
     completedCount !== totalTasks || isCelebrated;
+
+  restartButton.hidden = !isCelebrated;
 }
 
 // Complete task
@@ -337,6 +346,44 @@ modal.addEventListener("close", () => {
 });
 
 calendarButton.addEventListener("click", celebrate);
+
+function openResetModal() {
+  resetError.hidden = true;
+  resetModal.showModal();
+  resetCancel.focus();
+}
+
+function confirmReset() {
+  if (!clearProgress()) {
+    resetError.hidden = true;
+
+    window.requestAnimationFrame(() => {
+      resetError.hidden = false;
+    });
+
+    return;
+  }
+
+  window.location.reload();
+}
+
+restartButton.addEventListener("click", openResetModal);
+
+resetModalClose.addEventListener("click", () => {
+  resetModal.close();
+});
+
+resetCancel.addEventListener("click", () => {
+  resetModal.close();
+});
+
+resetConfirm.addEventListener("click", confirmReset);
+
+resetModal.addEventListener("close", () => {
+  window.setTimeout(() => {
+    restartButton.focus();
+  }, 0);
+});
 
 // Initialize progress
 updateProgress();

@@ -87,6 +87,10 @@
         max="25"
         aria-label="Количество выполненных заданий"
       ></progress>
+
+      <button class="button button--light progress__restart" type="button" hidden>
+        Начать заново
+      </button>
     </section>
   </main>
   
@@ -190,6 +194,42 @@
     Полюбоваться ёлочкой
   </button>
 </dialog>
+
+  <dialog
+    class="cookie-modal reset-modal"
+    aria-labelledby="reset-modal-title"
+    aria-describedby="reset-modal-description"
+  >
+    <button
+      class="cookie-modal__close"
+      type="button"
+      aria-label="Закрыть окно"
+    >
+      &times;
+    </button>
+
+    <h2 class="cookie-modal__title" id="reset-modal-title">
+      Начать заново?
+    </h2>
+
+    <p class="reset-modal__text" id="reset-modal-description">
+      Все выполненные задания и украшения будут сброшены. Ты сможешь пройти календарь ещё раз.
+    </p>
+
+    <p class="reset-modal__error" role="alert" hidden>
+      Не удалось сбросить прогресс. Попробуй ещё раз.
+    </p>
+
+    <div class="reset-modal__actions">
+      <button class="button button--accent reset-modal__confirm" type="button">
+        Начать заново
+      </button>
+
+      <button class="button button--light reset-modal__cancel" type="button">
+        Отмена
+      </button>
+    </div>
+  </dialog>
 
   <script type="module" src="/js/main.js"></script>
 </body>
