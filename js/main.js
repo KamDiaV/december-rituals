@@ -1,3 +1,4 @@
+import { inject } from "@vercel/analytics";
 import "../scss/main.scss";
 import { cookiePositions } from "./cookie-positions.js";
 import { decorations } from "./decorations.js";
@@ -6,6 +7,8 @@ import { tasks } from "./tasks.js";
 import { saveProgress, loadProgress, clearProgress } from "./storage.js";
 import { startCelebration } from "./effects/celebration.js";
 import { bindMusicControl, startMusic, stopMusic } from "./effects/music.js";
+
+inject();
 
 // DOM elements
 const cookiesContainer = document.querySelector(".calendar__cookies");
