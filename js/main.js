@@ -69,6 +69,7 @@ if (isCelebrated) {
 let selectedCookie = null;
 let selectedTask = null;
 let decorationModalCookie = null;
+let decorationModalFocusAfterClose = "ornament";
 
 // Save state
 function saveState() {
@@ -192,14 +193,14 @@ function applyDecoration(cookie, decoration, task) {
   );
 }
 
-function openDecorationModal(cookie) {
+function openDecorationModal(cookie, focusAfterClose = "ornament") {
   const cookieIndex = Number(cookie.dataset.id) - 1;
   const completedCookie = completedCookies.find(
     (item) => item.cookieIndex === cookieIndex
   );
 
   if (!completedCookie) {
-    return;
+    return false;
   }
 
   const decoration = decorations.find(
@@ -207,8 +208,8 @@ function openDecorationModal(cookie) {
   );
   const task = tasks[cookieIndex];
 
-  if (!decoration || !task) {
-    return;
+  if (!decoration || !task || modal.open || decorationModal.open) {
+    return false;
   }
 
   decorationModalImage.src = decoration.image;
@@ -218,9 +219,12 @@ function openDecorationModal(cookie) {
   decorationModalTaskTitle.textContent = task.title;
   decorationModalTaskText.textContent = task.task;
   decorationModalCookie = cookie;
+  decorationModalFocusAfterClose = focusAfterClose;
 
   decorationModal.showModal();
   decorationModalTitle.focus();
+
+  return true;
 }
 
 // Complete cookie
@@ -293,7 +297,10 @@ function completeTask() {
   const completedCookie = selectedCookie;
 
   modal.close();
-  focusAfterCompletion(completedCookie);
+
+  if (!openDecorationModal(completedCookie, "next")) {
+    focusAfterCompletion(completedCookie);
+  }
 }
 
 function focusAfterCompletion(cookie) {
@@ -417,13 +424,21 @@ decorationModalButton.addEventListener("click", () => {
 
 decorationModal.addEventListener("close", () => {
   const cookie = decorationModalCookie;
+  const focusAfterClose = decorationModalFocusAfterClose;
+
   decorationModalCookie = null;
+  decorationModalFocusAfterClose = "ornament";
 
   if (!cookie) {
     return;
   }
 
   window.setTimeout(() => {
+    if (focusAfterClose === "next") {
+      focusAfterCompletion(cookie);
+      return;
+    }
+
     cookie.focus();
   }, 0);
 });
