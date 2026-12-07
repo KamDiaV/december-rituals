@@ -120,7 +120,7 @@ export function startCelebration({
 
   setTimeout(() => {
     showCelebrationModal();
-  }, 6000);
+  }, 4000);
 
   return true;
 }
