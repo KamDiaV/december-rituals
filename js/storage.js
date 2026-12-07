@@ -25,6 +25,14 @@ function isValidCookieIndex(value) {
     && value < cookieCount;
 }
 
+export function isActiveCompletion(item) {
+  return item.undone !== true;
+}
+
+export function getActiveCompletions(completedCookies) {
+  return completedCookies.filter(isActiveCompletion);
+}
+
 function normalizeCompletedCookies(value) {
   if (!Array.isArray(value)) {
     return [];
@@ -50,10 +58,16 @@ function normalizeCompletedCookies(value) {
 
     seenIndices.add(cookieIndex);
 
-    completedCookies.push({
+    const record = {
       cookieIndex,
       decorationId,
-    });
+    };
+
+    if (item.undone === true) {
+      record.undone = true;
+    }
+
+    completedCookies.push(record);
   }
 
   return completedCookies;
@@ -92,8 +106,12 @@ export function saveProgress(
 
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    return true;
   } catch (error) {
     console.warn("Unable to save progress:", error);
+
+    return false;
   }
 }
 
@@ -125,16 +143,24 @@ export function loadProgress() {
 
     const completedCookies = normalizeCompletedCookies(state.completedCookies);
     const completedIndices = new Set(
-      completedCookies.map((item) => item.cookieIndex)
+      getActiveCompletions(completedCookies).map((item) => item.cookieIndex)
     );
+    const openedCookies = normalizeOpenedCookies(
+      state.openedCookies,
+      completedIndices
+    );
+
+    for (const item of completedCookies) {
+      if (item.undone === true) {
+        openedCookies.add(item.cookieIndex);
+      }
+    }
+
     const isCelebrated = state.isCelebrated === true
-      && completedCookies.length === tasks.length;
+      && getActiveCompletions(completedCookies).length === tasks.length;
 
     return {
-      openedCookies: normalizeOpenedCookies(
-        state.openedCookies,
-        completedIndices
-      ),
+      openedCookies,
       completedCookies,
       isCelebrated,
       hasSeenCongratulations: isCelebrated

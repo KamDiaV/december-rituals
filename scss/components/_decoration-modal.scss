@@ -58,6 +58,40 @@
   &__button {
     width: 100%;
   }
+
+  &__undo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 10px 16px;
+    border: 0;
+    background-color: transparent;
+    color: vars.$color-accent;
+    font-size: 15px;
+    font-weight: vars.$font-weight-medium;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+
+    &:hover {
+      color: color-mix(in srgb, vars.$color-accent 82%, black);
+    }
+
+    &:focus-visible {
+      outline: 2px solid vars.$color-accent;
+      outline-offset: 4px;
+    }
+  }
+
+  &__error {
+    margin-top: 8px;
+    color: vars.$color-accent;
+    font-size: 14px;
+    line-height: 1.5;
+  }
 }
 
 @media (max-height: 700px) {

@@ -4,7 +4,7 @@ import { cookiePositions } from "./cookie-positions.js";
 import { decorations } from "./decorations.js";
 import { getNextDecoration } from "./decoration-utils.js";
 import { tasks } from "./tasks.js";
-import { saveProgress, loadProgress, clearProgress } from "./storage.js";
+import { saveProgress, loadProgress, clearProgress, getActiveCompletions } from "./storage.js";
 import { startCelebration } from "./effects/celebration.js";
 import { bindMusicControl, startMusic, stopMusic } from "./effects/music.js";
 
@@ -45,6 +45,8 @@ const decorationModalDescription = document.querySelector(".decoration-modal__de
 const decorationModalTaskTitle = document.querySelector(".decoration-modal__task-title");
 const decorationModalTaskText = document.querySelector(".decoration-modal__task-text");
 const decorationModalButton = document.querySelector(".decoration-modal__button");
+const decorationModalUndo = document.querySelector(".decoration-modal__undo");
+const decorationModalError = document.querySelector(".decoration-modal__error");
 
 // State
 const savedProgress = loadProgress();
@@ -53,7 +55,7 @@ const { openedCookies, completedCookies } = savedProgress;
 
 let isCelebrated =
   savedProgress.isCelebrated &&
-  completedCookies.length === tasks.length;
+  getActiveCompletions(completedCookies).length === tasks.length;
 
 let hasSeenCongratulations =
   isCelebrated &&
@@ -70,10 +72,11 @@ let selectedCookie = null;
 let selectedTask = null;
 let decorationModalCookie = null;
 let decorationModalFocusAfterClose = "ornament";
+let taskModalReturnCookie = null;
 
 // Save state
 function saveState() {
-  saveProgress(
+  return saveProgress(
     openedCookies,
     completedCookies,
     isCelebrated,
@@ -195,7 +198,7 @@ function applyDecoration(cookie, decoration, task) {
 
 function openDecorationModal(cookie, focusAfterClose = "ornament") {
   const cookieIndex = Number(cookie.dataset.id) - 1;
-  const completedCookie = completedCookies.find(
+  const completedCookie = getActiveCompletions(completedCookies).find(
     (item) => item.cookieIndex === cookieIndex
   );
 
@@ -220,6 +223,8 @@ function openDecorationModal(cookie, focusAfterClose = "ornament") {
   decorationModalTaskText.textContent = task.task;
   decorationModalCookie = cookie;
   decorationModalFocusAfterClose = focusAfterClose;
+  decorationModalUndo.hidden = isCelebrated;
+  decorationModalError.hidden = true;
 
   decorationModal.showModal();
   decorationModalTitle.focus();
@@ -228,15 +233,60 @@ function openDecorationModal(cookie, focusAfterClose = "ornament") {
 }
 
 // Complete cookie
+function restoreOpenedCookie(cookie, cookieIndex) {
+  cookie.classList.remove("cookie--completed");
+  cookie.style.removeProperty("--decoration-image");
+  cookie.tabIndex = 0;
+  cookie.removeAttribute("aria-disabled");
+
+  markCookieOpened(cookie, tasks[cookieIndex]);
+}
+
 function completeCookie(cookie) {
   if (!cookie || cookie.classList.contains("cookie--completed")) {
     return false;
   }
 
   const cookieIndex = Number(cookie.dataset.id) - 1;
+  const existing = completedCookies.find(
+    (item) => item.cookieIndex === cookieIndex
+  );
 
-  if (completedCookies.some((item) => item.cookieIndex === cookieIndex)) {
+  if (existing && existing.undone !== true) {
     return false;
+  }
+
+  const wasOpened = openedCookies.has(cookieIndex);
+
+  if (existing) {
+    delete existing.undone;
+    openedCookies.delete(cookieIndex);
+
+    const decoration = decorations.find(
+      (item) => item.id === existing.decorationId
+    );
+
+    if (!decoration) {
+      existing.undone = true;
+
+      if (wasOpened) {
+        openedCookies.add(cookieIndex);
+      }
+
+      return false;
+    }
+
+    applyDecoration(cookie, decoration, tasks[cookieIndex]);
+
+    if (!saveState()) {
+      existing.undone = true;
+      openedCookies.add(cookieIndex);
+      restoreOpenedCookie(cookie, cookieIndex);
+
+      return false;
+    }
+
+    return true;
   }
 
   const decoration = getNextDecoration(
@@ -248,23 +298,36 @@ function completeCookie(cookie) {
     return false;
   }
 
-  applyDecoration(cookie, decoration, tasks[cookieIndex]);
-
-  openedCookies.delete(cookieIndex);
-
-  completedCookies.push({
+  const record = {
     cookieIndex,
     decorationId: decoration.id,
-  });
+  };
 
-  saveState();
+  completedCookies.push(record);
+  openedCookies.delete(cookieIndex);
+  applyDecoration(cookie, decoration, tasks[cookieIndex]);
+
+  if (!saveState()) {
+    completedCookies.pop();
+
+    if (wasOpened) {
+      openedCookies.add(cookieIndex);
+      restoreOpenedCookie(cookie, cookieIndex);
+    } else {
+      cookie.classList.remove("cookie--completed", "cookie--opened");
+      cookie.style.removeProperty("--decoration-image");
+      cookie.setAttribute("aria-label", `Печенье ${cookieIndex + 1}`);
+    }
+
+    return false;
+  }
 
   return true;
 }
 
 // Update progress
 function updateProgress() {
-  const completedCount = completedCookies.length;
+  const completedCount = getActiveCompletions(completedCookies).length;
   const totalTasks = tasks.length;
 
   progressText.textContent =
@@ -296,6 +359,7 @@ function completeTask() {
 
   const completedCookie = selectedCookie;
 
+  taskModalReturnCookie = null;
   modal.close();
 
   if (!openDecorationModal(completedCookie, "next")) {
@@ -323,7 +387,7 @@ function focusAfterCompletion(cookie) {
 
 // Restore cookie state
 function restoreCookieState(cookie, cookieIndex) {
-  const completedCookie = completedCookies.find(
+  const completedCookie = getActiveCompletions(completedCookies).find(
     (item) => item.cookieIndex === cookieIndex
   );
 
@@ -347,7 +411,7 @@ function restoreCookieState(cookie, cookieIndex) {
 function celebrate() {
   if (
     isCelebrated ||
-    completedCookies.length !== tasks.length
+    getActiveCompletions(completedCookies).length !== tasks.length
   ) {
     return;
   }
@@ -408,8 +472,19 @@ modalOpen.addEventListener("click", revealTask);
 modalComplete.addEventListener("click", completeTask);
 
 modal.addEventListener("close", () => {
+  const returnCookie = taskModalReturnCookie;
+
+  taskModalReturnCookie = null;
   selectedCookie = null;
   selectedTask = null;
+
+  if (!returnCookie) {
+    return;
+  }
+
+  window.setTimeout(() => {
+    returnCookie.focus();
+  }, 0);
 });
 
 calendarButton.addEventListener("click", celebrate);
@@ -422,6 +497,8 @@ decorationModalButton.addEventListener("click", () => {
   decorationModal.close();
 });
 
+decorationModalUndo.addEventListener("click", undoCompletion);
+
 decorationModal.addEventListener("close", () => {
   const cookie = decorationModalCookie;
   const focusAfterClose = decorationModalFocusAfterClose;
@@ -429,7 +506,7 @@ decorationModal.addEventListener("close", () => {
   decorationModalCookie = null;
   decorationModalFocusAfterClose = "ornament";
 
-  if (!cookie) {
+  if (!cookie || focusAfterClose === "task") {
     return;
   }
 
@@ -442,6 +519,60 @@ decorationModal.addEventListener("close", () => {
     cookie.focus();
   }, 0);
 });
+
+function showUndoError() {
+  decorationModalError.hidden = true;
+
+  window.requestAnimationFrame(() => {
+    decorationModalError.hidden = false;
+  });
+}
+
+function undoCompletion() {
+  if (isCelebrated) {
+    return;
+  }
+
+  const cookie = decorationModalCookie;
+
+  if (!cookie) {
+    return;
+  }
+
+  const cookieIndex = Number(cookie.dataset.id) - 1;
+  const record = getActiveCompletions(completedCookies).find(
+    (item) => item.cookieIndex === cookieIndex
+  );
+
+  if (!record) {
+    return;
+  }
+
+  const hadOpened = openedCookies.has(cookieIndex);
+
+  record.undone = true;
+  openedCookies.add(cookieIndex);
+
+  if (!saveState()) {
+    delete record.undone;
+
+    if (!hadOpened) {
+      openedCookies.delete(cookieIndex);
+    }
+
+    showUndoError();
+
+    return;
+  }
+
+  restoreOpenedCookie(cookie, cookieIndex);
+  updateProgress();
+  decorationModalError.hidden = true;
+  decorationModalFocusAfterClose = "task";
+  taskModalReturnCookie = cookie;
+  decorationModal.close();
+  openCookieModal(cookie);
+}
 
 function openResetModal() {
   resetError.hidden = true;
