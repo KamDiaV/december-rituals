@@ -1,0 +1,38 @@
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mixins;
+
+.festive-garland {
+  display: none;
+  width: min(640px, 100%);
+  margin: 4px auto 0;
+  pointer-events: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @include mixins.respond-to(vars.$breakpoint-tablet) {
+    width: min(520px, 100%);
+  }
+
+  @include mixins.respond-to(vars.$breakpoint-mobile) {
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+html.is-celebrated,
+body.is-celebrated {
+  .festive-garland {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-garland {
+    animation: none;
+    transition: none;
+  }
+}

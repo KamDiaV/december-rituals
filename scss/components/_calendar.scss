@@ -48,6 +48,7 @@
 
   &__cookies {
     position: absolute;
+    z-index: 1;
     inset: 0;
   }
 
@@ -71,8 +72,9 @@
     border-radius: 50%;
     background-color: vars.$color-light;
     box-shadow:
-      0 0 4px vars.$color-glow,
-      0 0 10px vars.$color-glow;
+      0 0 3px 0.5px vars.$color-light,
+      0 0 5px vars.$color-glow,
+      0 0 13px vars.$color-glow;
     opacity: 0;
     transform: translate(-50%, -50%);
     animation: light-twinkle
@@ -90,12 +92,14 @@
       &::before {
         content: "";
         position: absolute;
-        inset: 0;
+        inset: -35%;
         border-radius: 50%;
         background: radial-gradient(
           circle,
-          rgba(vars.$color-glow, 0.65),
-          transparent 70%
+          rgba(vars.$color-light, 0.95) 0%,
+          rgba(vars.$color-glow, 0.72) 30%,
+          rgba(vars.$color-glow, 0.28) 58%,
+          transparent 80%
         );
       }
 
@@ -113,7 +117,7 @@
 @keyframes light-twinkle {
   0%,
   100% {
-    opacity: 0.35;
+    opacity: 0.45;
   }
 
   50% {
@@ -134,7 +138,7 @@ html.is-celebrated .calendar__tree::before {
 @media (prefers-reduced-motion: reduce) {
   .calendar__light {
     animation: none;
-    opacity: 0.85;
+    opacity: 0.9;
   }
 
   body.is-celebrated .calendar__tree::before {
